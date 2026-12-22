@@ -40,3 +40,5 @@ Thumbs.db
 *.pid
 *.seed
 *.lock
+# Karabiner legt hier selbst Sicherungen an
+.config/karabiner/automatic_backups/

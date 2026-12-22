@@ -16,6 +16,7 @@ relativen Pfad wie ihr Ziel in `~` und wird per `stow` dorthin verlinkt.
 | `.config/starship.toml` | Starship Prompt-Konfiguration |
 | `.config/atuin/config.toml` | Atuin-Konfiguration |
 | `.config/ghostty/config` | Ghostty-Konfiguration |
+| `.config/karabiner/` | Karabiner-Elements (⌥N tippt `~` in Ghostty/Warp/Terminal, Caps-Lock-Regel deaktiviert) — Ordner-Symlink, siehe unten |
 | `.homebrew/brew.env` | Homebrew-Umgebungsvariablen |
 | `.vimrc` | Vim-Konfiguration |
 | `.nanorc` | Nano-Konfiguration |
@@ -27,6 +28,11 @@ relativen Pfad wie ihr Ziel in `~` und wird per `stow` dorthin verlinkt.
 `.zsh_plugins.zsh` liegt bewusst **nicht** im Repo: Antidote erzeugt die Datei
 selbst und ersetzt sie beim Neubau per `mv -f` — ein Symlink würde dabei wieder
 zur normalen Datei.
+
+`.config/karabiner/` wird als **ganzer Ordner** verlinkt, nicht per `stow`:
+Karabiner ersetzt `karabiner.json` beim Speichern, ein Datei-Symlink wäre danach
+wieder eine normale Datei. `.stow-local-ignore` nimmt den Ordner von `stow` aus,
+`automatic_backups/` steht in der `.gitignore`.
 
 ---
 
@@ -84,6 +90,11 @@ anlegen, nicht versehentlich im Repo.
 Bereits vorhandene Dateien blockieren `stow` („cannot stow … over existing
 target“). Diese vorher sichern und aus dem Weg räumen, dann erneut ausführen.
 Mit `stow -n -v …` lässt sich vorab prüfen, was passieren würde.
+
+Karabiner danach von Hand verlinken (vorhandenen Ordner vorher sichern):
+```zsh
+ln -s ~/Git/ZSH-Mac/.config/karabiner ~/.config/karabiner
+```
 
 Weil die Dateien in `~` nur Symlinks sind, landet jede Änderung direkt im Repo
 und taucht in `git status` auf.
@@ -179,6 +190,9 @@ Host *
 
 ## Changelog
 
+- **2026-12-22** — Karabiner-Konfiguration ins Repo aufgenommen, als Ordner-Symlink
+  (`~/.config/karabiner`). Neue Regel: ⌥N tippt in Ghostty, Warp und Terminal direkt
+  `~`. Warp-Kennung der Caps-Lock-Regel auf `dev.warp.Warp-Stable` korrigiert.
 - **2026-11-25** — Lokalen Ordner von `~/Git/ZSH-mac` in `~/Git/ZSH-Mac` umbenannt, damit er
   zum Repo-Namen passt (wurde beim Rename am 2026-08-16 nur auf GitHub geändert).
   `.stowrc`, README und Wächter-Meldung angepasst, `stow`-Symlinks neu gesetzt.

@@ -1,0 +1,32 @@
+{
+  "title": "Caps Lock as Meta (Alt) in Ghostty and Warp",
+  "rules": [
+    {
+      "description": "Caps Lock sends Meta (Escape) in Ghostty and Warp only",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "caps_lock",
+            "modifiers": {
+              "optional": ["any"]
+            }
+          },
+          "to": [
+            { "key_code": "escape" }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^com\\.mitchellh\\.ghostty$",
+                "^dev\\.warp\\.Warp$"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
